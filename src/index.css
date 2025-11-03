@@ -1,0 +1,150 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* Base colors - Dark mocha theme */
+    --background: 280 20% 6%;
+    --foreground: 30 30% 88%;
+
+    /* Neon pastels */
+    --neon-pink: 345 100% 86%;
+    --neon-yellow: 45 100% 76%;
+    --neon-cyan: 180 66% 66%;
+    --cream: 30 30% 88%;
+    --mocha: 280 20% 6%;
+
+    /* Semantic tokens */
+    --card: 280 15% 10%;
+    --card-foreground: 30 30% 88%;
+
+    --popover: 280 15% 8%;
+    --popover-foreground: 30 30% 88%;
+
+    --primary: 345 100% 86%;
+    --primary-foreground: 280 20% 6%;
+
+    --secondary: 180 66% 66%;
+    --secondary-foreground: 280 20% 6%;
+
+    --accent: 45 100% 76%;
+    --accent-foreground: 280 20% 6%;
+
+    --muted: 280 15% 15%;
+    --muted-foreground: 30 20% 65%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 30 30% 88%;
+
+    --border: 280 15% 20%;
+    --input: 280 15% 12%;
+    --ring: 345 100% 86%;
+
+    --radius: 1rem;
+
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(345 100% 86%), hsl(45 100% 76%));
+    --gradient-secondary: linear-gradient(135deg, hsl(180 66% 66%), hsl(345 100% 86%));
+    --gradient-dark: linear-gradient(180deg, hsl(280 20% 6%), hsl(280 15% 10%));
+    --gradient-glow: linear-gradient(135deg, hsl(345 100% 86% / 0.2), hsl(180 66% 66% / 0.2));
+
+    /* Shadows with glow */
+    --shadow-neon-pink: 0 0 20px hsl(345 100% 86% / 0.5), 0 0 40px hsl(345 100% 86% / 0.3);
+    --shadow-neon-cyan: 0 0 20px hsl(180 66% 66% / 0.5), 0 0 40px hsl(180 66% 66% / 0.3);
+    --shadow-neon-yellow: 0 0 20px hsl(45 100% 76% / 0.5), 0 0 40px hsl(45 100% 76% / 0.3);
+    --shadow-glass: 0 8px 32px hsl(280 20% 6% / 0.4);
+
+    /* Animations */
+    --transition-smooth: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-bounce: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    background: linear-gradient(180deg, hsl(280 20% 6%), hsl(280 15% 10%));
+    min-height: 100vh;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 10px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: hsl(var(--muted));
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: hsl(var(--primary));
+    border-radius: 5px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--secondary));
+  }
+}
+
+@layer utilities {
+  .glass {
+    background: hsl(var(--card) / 0.4);
+    backdrop-filter: blur(12px);
+    border: 1px solid hsl(var(--border) / 0.3);
+  }
+
+  .glass-strong {
+    background: hsl(var(--card) / 0.6);
+    backdrop-filter: blur(20px);
+    border: 1px solid hsl(var(--border) / 0.5);
+  }
+
+  .neon-border {
+    border: 2px solid hsl(var(--primary));
+    box-shadow: var(--shadow-neon-pink);
+  }
+
+  .neon-border-cyan {
+    border: 2px solid hsl(var(--secondary));
+    box-shadow: var(--shadow-neon-cyan);
+  }
+
+  .neon-border-yellow {
+    border: 2px solid hsl(var(--accent));
+    box-shadow: var(--shadow-neon-yellow);
+  }
+
+  .text-gradient {
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .floating {
+    animation: float 3s ease-in-out infinite;
+  }
+
+  .glow {
+    filter: drop-shadow(0 0 10px hsl(var(--primary)));
+  }
+
+  @keyframes float {
+    0%, 100% {
+      transform: translateY(0px);
+    }
+    50% {
+      transform: translateY(-20px);
+    }
+  }
+}
+
